@@ -1,26 +1,180 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Fonts - Poppins throughout (STYLE_GUIDE.md) */
+  --font-sans: var(--font-poppins), sans-serif;
+
+  /* TGS Brand Colors - from STYLE_GUIDE.md */
+  --color-tgs-accent: hsl(14.62 46.99% 67.45%);
+  --color-tgs-dark-accent: hsl(351.22 47.13% 34.12%);
+  --color-tgs-light-accent: hsl(134.12 17.71% 62.35%);
+
+  /* Typography Scale - STYLE_GUIDE.md */
+  --font-size-h1: 4rem;
+  --font-size-h2: 2.8rem;
+  --font-size-h3: 2.2rem;
+  --font-size-h4: 1.2rem;
+  --font-size-large: 1.4rem;
+  --font-size-base: 1rem;
+  --font-size-small: 0.9rem;
+
+  /* Font Weights */
+  --font-weight-heading: 500;
+  --font-weight-body: 300;
+  --font-weight-meta: 400;
+  --font-weight-button: 500;
+
+  /* Spacing */
+  --spacing-gutter: 4vw;
+  --spacing-gutter-mobile: 6vw;
+  --max-width-container: 1400px;
+
+  /* Shadows */
+  --shadow-soft: 0 0 10px rgba(0, 0, 0, 0.15);
+
+  /* Border Radius - STYLE_GUIDE: 0px throughout */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+
+  /* shadcn Color Mappings */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* TGS Brand: Sharp corners (0px radius) */
+  --radius: 0px;
+
+  /* Light Theme Colors */
+  --background: oklch(1 0 0);  /* White */
+  --foreground: oklch(0.145 0 0);  /* Black */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  /* Primary = TGS Accent (Coral) */
+  --primary: hsl(14.62 46.99% 67.45%);
+  --primary-foreground: oklch(1 0 0);
+
+  /* Secondary = TGS Light Accent (Sage) */
+  --secondary: hsl(134.12 17.71% 62.35%);
+  --secondary-foreground: oklch(0.145 0 0);
+
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+
+  /* Accent = TGS Dark Accent (Burgundy) */
+  --accent: hsl(351.22 47.13% 34.12%);
+  --accent-foreground: oklch(1 0 0);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: hsl(14.62 46.99% 67.45%);  /* TGS Accent for focus ring */
+
+  --chart-1: hsl(14.62 46.99% 67.45%);
+  --chart-2: hsl(134.12 17.71% 62.35%);
+  --chart-3: hsl(351.22 47.13% 34.12%);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+    font-weight: var(--font-weight-body);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Typography - STYLE_GUIDE.md */
+  h1 {
+    font-size: var(--font-size-h1);
+    font-weight: var(--font-weight-heading);
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-weight-heading);
+    line-height: 1.4;
+  }
+
+  h3 {
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-heading);
+    line-height: 1.4;
+  }
+
+  h4 {
+    font-size: var(--font-size-h4);
+    font-weight: var(--font-weight-heading);
+    line-height: 1.4;
+  }
+
+  p {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-body);
+    line-height: 1.8;
+  }
 }
